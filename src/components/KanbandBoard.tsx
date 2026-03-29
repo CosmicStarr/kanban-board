@@ -1,5 +1,5 @@
 import { DragDropContext, Droppable, Draggable, type DropResult } from '@hello-pangea/dnd';
-import { supabase } from '/Users/Norma/kanban-board/src/utils/supabaseClient';
+import { supabase } from '../utils/supabaseClient';
 import TaskCard from './TaskCard';
 import type { Task } from '../types';
 
