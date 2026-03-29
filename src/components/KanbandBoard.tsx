@@ -12,18 +12,21 @@ const COLUMNS = ['todo', 'in_progress', 'in_review', 'done'];
 
 export default function KanbanBoard({ tasks, setTasks }: { tasks: Task[], setTasks: any }) {
 
-  const onDragEnd = async (result: DropResult) => {
+const onDragEnd = async (result: DropResult) => {
     const { destination, source, draggableId } = result;
 
     if (!destination) return;
     if (destination.droppableId === source.droppableId && destination.index === source.index) return;
 
-    // Optimistic UI Update
     const newStatus = destination.droppableId as Task['status'];
-    const updatedTasks = tasks.map(task => 
-      task.id === draggableId ? { ...task, status: newStatus } : task
+    
+    // CRUCIAL FIX: Use the prevTasks callback so we don't accidentally erase 
+    // tasks that are currently hidden by the search filter!
+    setTasks((prevTasks: Task[]) => 
+      prevTasks.map(task => 
+        task.id === draggableId ? { ...task, status: newStatus } : task
+      )
     );
-    setTasks(updatedTasks);
 
     // Database Update
     const { error } = await supabase
